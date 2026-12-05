@@ -224,6 +224,17 @@ describe('card.ts', () => {
       expect(el.classList.contains('problem')).to.be.true;
     });
 
+    it('should pass flag_unavailable to hasProblem', () => {
+      card.setConfig({ device_id: 'device_1', features: ['flag_unavailable'] });
+      card.render();
+      expect(hasProblemStub.lastCall.args[1]).to.be.true;
+    });
+
+    it('should not flag unavailable by default', () => {
+      card.render();
+      expect(hasProblemStub.lastCall.args[1]).to.be.false;
+    });
+
     it('should not display header when both hide_title and hide_device_model are set', async () => {
       // Configure the card with both hide flags
       card.setConfig({

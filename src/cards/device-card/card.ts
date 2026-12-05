@@ -131,7 +131,10 @@ export class DeviceCard extends HassUpdateMixin(HassConfigMixin(LitElement)) {
       return picture(this._device);
     }
 
-    const problem = hasProblem(this._device);
+    const problem = hasProblem(
+      this._device,
+      hasFeature(this._config, 'flag_unavailable'),
+    );
     const entity = pinnedEntity(this._hass, this._config);
     const headerContent = deviceCardHeader({
       config: this._config,

@@ -380,6 +380,10 @@ describe('editor-schema.ts', () => {
                       label: 'Show Hidden Entities',
                       value: 'show_hidden_entities',
                     },
+                    {
+                      label: 'Flag Unavailable Entities',
+                      value: 'flag_unavailable',
+                    },
                   ],
                 },
               },
@@ -684,6 +688,10 @@ describe('editor-schema.ts', () => {
                     {
                       label: 'Show Hidden Entities',
                       value: 'show_hidden_entities',
+                    },
+                    {
+                      label: 'Flag Unavailable Entities',
+                      value: 'flag_unavailable',
                     },
                   ],
                 },

@@ -1,4 +1,4 @@
-import { hasProblem } from '@delegates/utils/has-problem';
+import { hasProblem, isUnavailable } from '@delegates/utils/has-problem';
 import type { Device, EntityInformation } from '@type/config';
 import { expect } from 'chai';
 
@@ -162,5 +162,31 @@ describe('has-problem.ts', () => {
 
     const updatedResult = hasProblem(mockUnit);
     expect(updatedResult).to.be.false;
+  });
+
+  describe('unavailable entities', () => {
+    beforeEach(() => {
+      mockUnit.controls[0]!.isActive = false;
+      mockUnit.sensors[0]!.state = 'unavailable';
+    });
+
+    it('should ignore unavailable entities by default', () => {
+      expect(hasProblem(mockUnit)).to.be.false;
+    });
+
+    it('should flag unavailable entities when enabled', () => {
+      expect(hasProblem(mockUnit, true)).to.be.true;
+    });
+
+    it('should not flag unknown state as unavailable', () => {
+      mockUnit.sensors[0]!.state = 'unknown';
+      expect(hasProblem(mockUnit, true)).to.be.false;
+    });
+
+    it('isUnavailable should only match the unavailable state', () => {
+      expect(isUnavailable(mockUnit.sensors[0]!)).to.be.true;
+      expect(isUnavailable({ ...mockUnit.sensors[0]!, state: 'off' })).to.be
+        .false;
+    });
   });
 });

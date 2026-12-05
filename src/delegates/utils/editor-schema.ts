@@ -355,6 +355,10 @@ const featuresSchema = (
                 label: 'Show Hidden Entities',
                 value: 'show_hidden_entities',
               },
+              {
+                label: 'Flag Unavailable Entities',
+                value: 'flag_unavailable',
+              },
             ],
           },
         },

@@ -70,6 +70,7 @@ percent_colors:
 | expanded             | flag | Each section starts expanded (all entities visible; "Show more" not needed until collapsed) |
 | collapse             | flag | Initially displays the card collapsed                                                       |
 | show_hidden_entities | flag | Show entities marked as hidden in the entity registry                                       |
+| flag_unavailable     | flag | Tints the card red when any entity is `unavailable` and highlights offline rows             |
 
 ## Sorting Options
 

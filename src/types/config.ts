@@ -75,6 +75,7 @@ export type Features =
   | 'compact'
   | 'expanded'
   | 'entity_picture'
+  | 'flag_unavailable'
   | 'hide_device_model'
   | 'hide_icon'
   | 'hide_title'

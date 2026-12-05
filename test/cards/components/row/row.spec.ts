@@ -123,6 +123,25 @@ describe('device-card-row.ts', () => {
       expect(entityRowStub.firstCall.args[2]).to.equal('status-ok');
     });
 
+    it('should apply status-error class for unavailable entities when flag_unavailable is set', async () => {
+      el.config = { ...config, features: ['flag_unavailable'] };
+      el.entity = { ...entity, state: 'unavailable' };
+
+      const root = await fixture(el.render() as TemplateResult);
+
+      expect(root.classList.contains('status-error')).to.be.true;
+      expect(entityRowStub.firstCall.args[2]).to.equal('status-error');
+    });
+
+    it('should not flag unavailable entities without flag_unavailable', async () => {
+      el.entity = { ...entity, state: 'unavailable' };
+
+      const root = await fixture(el.render() as TemplateResult);
+
+      expect(root.classList.contains('status-error')).to.be.false;
+      expect(entityRowStub.firstCall.args[2]).to.be.undefined;
+    });
+
     it('should pass inverse_percent and percent_colors to percentBar when configured', async () => {
       const percentColors = { 'sensor.*': 'blue' };
       el.config = {

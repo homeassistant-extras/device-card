@@ -1,3 +1,4 @@
+import { isUnavailable } from '@delegates/utils/has-problem';
 import type { Config } from '@device/types';
 import { entityRow } from '@homeassistant-extras/hass/html/entity-row';
 import { HassConfigMixin } from '@homeassistant-extras/hass/mixins/hass-config-mixin';
@@ -59,6 +60,13 @@ export class DeviceCardRow extends HassConfigMixin<typeof LitElement, Config>(
 
     if (this.entity.isProblemEntity) {
       statusClassName = this.entity.isActive ? 'status-error' : 'status-ok';
+    }
+
+    if (
+      this.config?.features?.includes('flag_unavailable') &&
+      isUnavailable(this.entity)
+    ) {
+      statusClassName = 'status-error';
     }
 
     const unitOfMeasurement = this.entity.attributes.unit_of_measurement;
