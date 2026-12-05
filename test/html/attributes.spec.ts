@@ -32,7 +32,7 @@ describe('attributes.ts', () => {
 
     // Check that all attributes are rendered
     const attributeRows = el.querySelectorAll('.attribute-row');
-    expect(attributeRows.length).to.equal(5);
+    expect(attributeRows).to.have.lengthOf(5);
 
     // Check specific attribute values
     const attributeValues = Array.from(attributeRows).map((row) => {
@@ -88,7 +88,7 @@ describe('attributes.ts', () => {
 
     // Only entity_id and temperature should remain; entity_id renders first
     const attributeRows = el.querySelectorAll('.attribute-row');
-    expect(attributeRows.length).to.equal(2);
+    expect(attributeRows).to.have.lengthOf(2);
 
     const key = attributeRows[0]
       ?.querySelector('.attribute-key')
@@ -115,7 +115,7 @@ describe('attributes.ts', () => {
     expect(el.classList.contains('entity-attributes')).to.be.true;
 
     const attributeRows = el.querySelectorAll('.attribute-row');
-    expect(attributeRows.length).to.equal(1);
+    expect(attributeRows).to.have.lengthOf(1);
     expect(
       attributeRows[0]?.querySelector('.attribute-key')?.textContent,
     ).to.equal('entity_id:');
@@ -135,7 +135,7 @@ describe('attributes.ts', () => {
 
     // entity_id is first, followed by the object-valued attributes
     const attributeRows = el.querySelectorAll('.attribute-row');
-    expect(attributeRows.length).to.equal(3);
+    expect(attributeRows).to.have.lengthOf(3);
 
     const firstValue =
       attributeRows[1]?.querySelector('.attribute-value')?.textContent;
@@ -171,7 +171,7 @@ describe('attributes.ts', () => {
     const el = await fixture(result);
 
     const attributeRows = el.querySelectorAll('.attribute-row');
-    expect(attributeRows.length).to.equal(6);
+    expect(attributeRows).to.have.lengthOf(6);
 
     const values = Array.from(attributeRows).map(
       (row) => row.querySelector('.attribute-value')?.textContent,

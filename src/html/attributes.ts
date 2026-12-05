@@ -4,7 +4,7 @@ import { type TemplateResult, html } from 'lit';
 import { map } from 'lit/directives/map.js';
 
 // List of attributes to exclude
-const EXCLUDE_LIST = [
+const EXCLUDE_LIST = new Set([
   'icon',
   'friendly_name',
   'entity_picture',
@@ -12,7 +12,7 @@ const EXCLUDE_LIST = [
   'assumed_state',
   'attribution',
   'hidden',
-];
+]);
 
 /**
  * Renders the entity attributes in a list. Clicking anywhere in the list opens
@@ -28,7 +28,7 @@ export const attributes = (entity: EntityState): TemplateResult => {
   const attributes = Object.entries({
     entity_id: entity.entity_id,
     ...entity.attributes,
-  }).filter(([key]) => !EXCLUDE_LIST.includes(key));
+  }).filter(([key]) => !EXCLUDE_LIST.has(key));
 
   // Open the entity's more-info dialog. The event bubbles + is composed by
   // default, so it reaches HA's more-info handler across the shadow boundary.

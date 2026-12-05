@@ -175,7 +175,7 @@ describe('section.ts', () => {
 
       const el = await fixture(result as TemplateResult);
       const rows = Array.from(el.querySelectorAll('device-card-row'));
-      expect(rows.length).to.equal(3);
+      expect(rows).to.have.lengthOf(3);
 
       mockEntities.forEach((entity, index) => {
         const rowEl = rows[index] as any;
@@ -198,7 +198,7 @@ describe('section.ts', () => {
 
       const el = await fixture(result as TemplateResult);
       const rows = Array.from(el.querySelectorAll('device-card-row')) as any[];
-      expect(rows.length).to.equal(2);
+      expect(rows).to.have.lengthOf(2);
       expect(rows[0].entity).to.equal(mockEntities[0]);
       expect(rows[1].entity).to.equal(mockEntities[1]);
     });
@@ -216,7 +216,7 @@ describe('section.ts', () => {
 
       const el = await fixture(result as TemplateResult);
       const rows = Array.from(el.querySelectorAll('device-card-row'));
-      expect(rows.length).to.equal(3);
+      expect(rows).to.have.lengthOf(3);
       expect(chevronStub.calledOnce).to.be.true;
       expect(chevronStub.firstCall.args[0]).to.be.true;
       expect(chevronStub.firstCall.args[1]).to.be.a('function');

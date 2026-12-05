@@ -1,7 +1,7 @@
 import { matchesDevicePatterns } from '@/common/matches';
 import { pascalCase } from '@/common/pascal-case';
 import { sortDevices } from '@/common/sort-devices';
-import { isInIntegration } from '@delegates/utils/is-integration';
+import { isDeviceInConfigEntries } from '@homeassistant-extras/hass/delegates/retrievers/device';
 import type { HomeAssistant } from '@homeassistant-extras/hass/types';
 import type { DeviceSortConfig } from '@type/config';
 
@@ -65,7 +65,7 @@ export async function computeIntegrationDevices(
 
   const devices: string[] = [];
   for (const device of Object.values(hass.devices)) {
-    if (!isInIntegration(device, configEntries)) continue;
+    if (!isDeviceInConfigEntries(device, configEntries)) continue;
 
     const hasIncludeList = !!includeDevices && includeDevices.length > 0;
     const isIncluded = hasIncludeList

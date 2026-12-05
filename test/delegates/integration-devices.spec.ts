@@ -19,6 +19,9 @@ describe('integration-devices', () => {
             config_entries: ['other_entry'],
             name: 'Device 2',
           },
+          // HA 2026.8+ / 2027.8: only config_entry_id is sent
+          dev3: { id: 'dev3', config_entry_id: 'entry_1', name: 'Device 3' },
+          dev4: { id: 'dev4', config_entry_id: 'other', name: 'Device 4' },
         },
       } as unknown as HomeAssistant;
 
@@ -27,7 +30,7 @@ describe('integration-devices', () => {
       });
 
       expect(result.name).to.equal('Zwave Js');
-      expect(result.devices).to.deep.equal(['dev1']);
+      expect(result.devices).to.deep.equal(['dev1', 'dev3']);
     });
 
     it('applies include filter', async () => {

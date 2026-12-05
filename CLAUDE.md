@@ -63,7 +63,7 @@ Both cards have visual editors (`device-card-editor`, `integration-card-editor`)
 [src/delegates/](src/delegates/) holds pure logic kept out of Lit components:
 
 - `retrievers/` — read device/entity/state from the HA `HomeAssistant` object.
-- `utils/` — `get-device`, `has-problem`, `is-integration`, `card-entities` (entity discovery + filtering + sort), `editor-schema` (ha-form schema).
+- `utils/` — `get-device`, `has-problem`, `card-entities` (entity discovery + filtering + sort), `editor-schema` (ha-form schema).
 - `integration-devices.ts` — resolves the device list for the integration card, honoring include/exclude/wildcard config.
 
 ### HASS vendored code

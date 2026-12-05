@@ -189,7 +189,7 @@ describe('card-entities.ts', () => {
     const entities = getDeviceEntities(mockHass, config, deviceId, deviceName);
 
     // Check we got the right number of entities (6 visible entities, hidden entity excluded)
-    expect(entities.length).to.equal(6);
+    expect(entities).to.have.lengthOf(6);
 
     // Check entities have the correct structure
     entities.forEach((entity) => {
@@ -228,7 +228,7 @@ describe('card-entities.ts', () => {
     );
 
     // Should have 7 entities (6 visible + 1 hidden)
-    expect(entities.length).to.equal(7);
+    expect(entities).to.have.lengthOf(7);
 
     const hiddenEntity = entities.find(
       (e) => e.entity_id === 'sensor.petkit_hidden',
@@ -334,7 +334,7 @@ describe('card-entities.ts', () => {
     const entities = getDeviceEntities(mockHass, config, deviceId, deviceName);
 
     // Check we still get the entities
-    expect(entities.length).to.equal(6);
+    expect(entities).to.have.lengthOf(6);
 
     // Check friendly_names are intact since there's no device name to strip
     expect(entities[0]!.attributes.friendly_name).to.equal('Device Light');
@@ -396,7 +396,7 @@ describe('card-entities.ts', () => {
     const entities = getDeviceEntities(mockHass, config, deviceId, deviceName);
 
     // We should have one less entity
-    expect(entities.length).to.equal(5);
+    expect(entities).to.have.lengthOf(5);
 
     // The undefined entity should not be included
     const entityIds = entities.map((e) => e.entity_id);
@@ -436,7 +436,7 @@ describe('card-entities.ts', () => {
     );
 
     expect(entities).to.be.an('array');
-    expect(entities.length).to.equal(0);
+    expect(entities).to.have.lengthOf(0);
   });
 
   it('should preserve all other state attributes', () => {
