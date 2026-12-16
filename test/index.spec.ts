@@ -72,7 +72,8 @@ describe('index.ts', () => {
     expect(globalThis.customCards).to.have.lengthOf(2);
 
     // Check device-card configuration
-    expect(globalThis.customCards[0]).to.deep.equal({
+    const [deviceCard, integrationCard] = globalThis.customCards;
+    expect(deviceCard).to.include({
       type: 'device-card',
       name: 'Device Card',
       description: 'A card to summarize the status of a Device.',
@@ -80,14 +81,17 @@ describe('index.ts', () => {
       documentationURL: 'https://github.com/homeassistant-extras/device-card',
     });
 
+    expect(deviceCard?.getEntitySuggestion).to.be.a('function');
+
     // Check integration-card configuration
-    expect(globalThis.customCards[1]).to.deep.equal({
+    expect(integrationCard).to.include({
       type: 'integration-card',
       name: 'Integration Card',
       description: 'A card to display all devices from a specific integration.',
       preview: true,
       documentationURL: 'https://github.com/homeassistant-extras/device-card',
     });
+    expect(integrationCard?.getEntitySuggestion).to.be.a('function');
   });
 
   it('should preserve existing cards when adding new card', () => {

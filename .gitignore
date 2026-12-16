@@ -43,3 +43,7 @@ site
 .vscode
 .DS_Store
 .nyc_output
+
+# Local-only notes
+RELEASE_NOTES.md
+TODO.md

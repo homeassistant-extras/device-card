@@ -128,3 +128,4 @@ This project is protected under the MIT License. For more details, refer to the 
 - [x] **`Heading icon`**: Entity icon next to card heading when entity_id/entity is configured - thanks @LennartPl
 - [x] **`More-info from attributes`**: Tap an entity's attribute details to open its more-info dialog - thanks @mleiber
 - [x] **`Custom percent colors`**: Solid colors or custom thresholds for percent bars - thanks @ki1isu
+- [x] **`Card picker suggestions`**: Device and integration cards are suggested when you add a card from an entity (Home Assistant 2026.6+)

@@ -1,18 +1,17 @@
+import {
+  getDeviceCardSuggestion,
+  getIntegrationCardSuggestion,
+} from '@delegates/utils/entity-suggestion';
 import { DeviceCard } from '@device/card';
 import { DeviceCardEditor } from '@device/editor';
+import type { CustomCardEntry } from '@homeassistant-extras/hass/data/lovelace_custom_cards';
 import { resolvePoatCardHelpers } from '@homeassistant-extras/hass/helpers/card-helpers';
 import { IntegrationCard } from '@integration/card';
 import { IntegrationCardEditor } from '@integration/editor';
 import { version } from '../package.json';
 
 declare global {
-  var customCards: Array<{
-    type: string;
-    name: string;
-    description: string;
-    preview: boolean;
-    documentationURL: string;
-  }>;
+  var customCards: CustomCardEntry[];
 }
 
 // Kick off HA card helper resolution once when the bundle loads
@@ -44,6 +43,9 @@ globalThis.customCards.push(
 
     // URL for the card's documentation
     documentationURL: 'https://github.com/homeassistant-extras/device-card',
+
+    // Card-picker entity suggestion hook (Home Assistant 2026.6+)
+    getEntitySuggestion: getDeviceCardSuggestion,
   },
   {
     // Unique identifier for the card type
@@ -60,6 +62,9 @@ globalThis.customCards.push(
 
     // URL for the card's documentation
     documentationURL: 'https://github.com/homeassistant-extras/device-card',
+
+    // Card-picker entity suggestion hook (Home Assistant 2026.6+)
+    getEntitySuggestion: getIntegrationCardSuggestion,
   },
 );
 
